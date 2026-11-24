@@ -102,7 +102,12 @@ import FileUpload from '../../components/FileUpload.astro';
                 resultString += separator;
 
             if (image.files && image.files[0]) {
-                resultString += bytesToBase64(new TextEncoder().encode(await image.files[0].text()));
+                let reader = new FileReader();
+                reader.onload = function () {
+                    var readerResult:string = reader.result as string
+                    if (readerResult != null) resultString = readerResult.replace("data:", "").replace(/^.+,/, "");
+                }
+                reader.readAsDataURL(image.files[0]);
             } else {
                 resultString += '-';
             }
