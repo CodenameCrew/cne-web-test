@@ -101,6 +101,10 @@ hr {
     border-image-source: linear-gradient(to right, var(--secondary-color), var(--primary-color), var(--secondary-color));
 }
 
+hr.vertical {
+    border-image-source: linear-gradient(to top, var(--secondary-color), var(--primary-color), var(--secondary-color));
+}
+
 button:hover:not(:disabled) {
     filter: brightness(133%);
 }
@@ -163,7 +167,7 @@ footer {
 
 footer button {
     font-size: 14px;
-    margin: 10px;
+    margin: 4px;
     padding: 1vw;
     height: auto;
 
