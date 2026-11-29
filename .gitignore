@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # shortcut file for "npm run dev" (im lazy)
 run.bat
+bun.lock
