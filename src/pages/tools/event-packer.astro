@@ -97,27 +97,24 @@ import FileUpload from '../../components/FileUpload.astro';
             resultString += separator;
             resultString += (await json.files[0].text()).trim();
             
-            if ((image.files && image.files[0])
-                || (uiScript.files && uiScript.files[0]))
+            if ((image.files && image.files[0]) || (uiScript.files && uiScript.files[0]))
                 resultString += separator;
 
-            if (image.files && image.files[0]) {
-                let reader = new FileReader();
-                reader.onload = function () {
-                    var readerResult:string = reader.result as string
-                    if (readerResult != null) resultString = readerResult.replace("data:", "").replace(/^.+,/, "");
-                }
-                reader.readAsDataURL(image.files[0]);
-            } else {
-                resultString += '-';
-            }
+			resultString += await new Promise((resolve, reject) => {
+				if (!image.files || !image.files[0]) return resolve("-");
+				let reader = new FileReader();
+				reader.onload = function () {
+					var readerResult:string = reader.result as string
+					if (readerResult != null) resolve(readerResult.replace("data:", "").replace(/^.+,/, ""));
+					else reject(new Error("Failed to read image file"));
+				}
+				reader.readAsDataURL(image.files[0]);
+			});
 
             if (uiScript.files && uiScript.files[0]) {
                 resultString += separator;
                 resultString += (await uiScript.files[0].text()).trim();
             }
-
-            //console.log(resultString);
 
             var filename = script.files[0].name.replace(/\.(hx|hscript|hxs|hsc)$/, '.pack');
             // https://stackoverflow.com/a/73775602

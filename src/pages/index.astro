@@ -29,8 +29,8 @@ function getIconButton(i:string) {
 // this sucks
 function getShowCondition(a:any) {
 	var ret = "'All'";
+	if (a.data.lastUpdated == 'unreleased') ret += ",'Upcoming'";
 	if (a.data.tags != undefined) {
-		if (a.data.lastUpdated == 'unreleased') ret = ",'Upcoming'";
 		if (a.data.tags.includes('featured')) ret += ",'Featured'";
 		if (a.data.tags.includes('loved')) ret += ",'Loved'";
 		if (a.data.tags.includes('admin-pick')) ret += ",'Admin Pick'";
@@ -141,7 +141,7 @@ function getShowCondition(a:any) {
 			</table>
 			<br/>
 			Make sure to join our official <a href="https://discord.gg/codename-crew" target="_blank">Discord Server</a>!
-			<br/>You can contribute to this website by going to the <a href="https://github.com/CodenameCrew/codename-website/" target="_blank">Website repository</a>
+			<br/>You can contribute to this website by going to the <a href="https://github.com/CodenameCrew/cne-web-test" target="_blank">Website repository</a>
 			<br/>You can find the engine source by going to the <a href="https://github.com/CodenameCrew/CodenameEngine/" target="_blank">Engine repository</a>
 		</div>
 		<div class="panel" style="display: flex; flex-direction: column;" x-data="{ curSelected: 'All' }">

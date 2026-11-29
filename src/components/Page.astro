@@ -108,7 +108,7 @@ const { title = 'Home', desc = 'cod name', noFooter = false } = Astro.props;
 							{name: 'API', url: 'api-docs/'},
 							{name: 'Wiki', url: 'wiki/'},
 							{name: 'Tools', url: 'tools/'},
-							{name: 'Contribute', url: 'https://github.com/CodenameCrew/codename-website/'}
+							{name: 'Contribute', url: 'https://github.com/CodenameCrew/cne-web-test'}
 						].map((a) => (
 							<a href={(a.url.startsWith('http')?'':(import.meta.env.DEV?'':(import.meta.env.BASE_URL+'/')))+a.url} style="text-decoration: none;">
 								<button>{a.name}</button>
@@ -123,7 +123,7 @@ const { title = 'Home', desc = 'cod name', noFooter = false } = Astro.props;
 					{
 						[
 							['github', 'https://github.com/CodenameCrew/'],
-							['gamebanana', 'https://codename-engine.com/img/icons/gamebanana.svg'],
+							['gamebanana', 'https://gamebanana.com/studios/38320'],
 							['itch', 'https://nex-isdumb.itch.io/codename-engine'],
 							['discord', 'https://discord.gg/codename-crew'],
 							['twitter', 'https://twitter.com/FNFCodenameEG'],
