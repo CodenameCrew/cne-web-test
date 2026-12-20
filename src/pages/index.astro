@@ -98,7 +98,7 @@ function getShowCondition(a:any) {
 			<br/>with a focus on softcoding and modding.
 			<br/><br/>
 			<h2>Downloads</h2>
-			<table style="text-align: left; margin: auto;" class="subpanel">
+			<table style="text-align: left; margin: auto; width: 40em;" class="subpanel">
 				<tr>
 					<td class="name">Stable</td>
 					<td>
@@ -120,15 +120,16 @@ function getShowCondition(a:any) {
 				<tr class="experimental-table-elem">
 					<td class="name">Experimental<br/>(downloadable)<span style="font-size: 4em;">*</span></td>
 					<td>
-						<div style="display: flex;">
+						<div style="display: flex; flex-wrap: wrap;">
 						{
 							[
-								{name:`${getIconButton('os/windows')} Windows`, link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/windows/main/Codename%20Engine.zip"},
-								{name:`${getIconButton('os/apple')} MacOS`, 	link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/macos/main/Codename%20Engine.zip"},
-								{name:`${getIconButton('os/linux')} Linux`, 	link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/linux/main/Codename%20Engine.zip"}
+								{name:`${getIconButton('os/windows')} Windows`, link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/windows/main/Codename%20Engine.zip", black: false},
+								{name:`${getIconButton('os/apple')} MacOS&nbsp;<span style="font-size: 70%">(Universal)</span>`, 	link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/macos/main/Codename%20Engine.zip",   black: false},
+								{name:`${getIconButton('os/linux')} Linux`, 	link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/linux/main/Codename%20Engine.zip",   black: false},
+								{name:`${getIconButton('os/linux')} ARM64`, 	link: "https://nightly.link/CodenameCrew/CodenameEngine/workflows/linux/main/Codename%20Engine-ARM64.zip",   black: true}
 							].map((j) => (
 								<a href={j.link} style="text-decoration: none;">
-								<button set:html={j.name}/>
+								<button set:html={j.name} class={j.black ? 'col-black' : ''}/>
 								</a>
 							))
 						}
